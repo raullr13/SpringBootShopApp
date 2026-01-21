@@ -16,24 +16,24 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class AuthService {
 
-    private final AuthenticationManager authManager;
-    private final UserDetailsService userDetailsService;
-    private final JwtUtils jwtUtils;
-    private final PasswordEncoder passwordEncoder;
+//    private final AuthenticationManager authManager;
+//    private final UserDetailsService userDetailsService;
+//    private final JwtUtils jwtUtils;
+//    private final PasswordEncoder passwordEncoder;
 
-    public JwtResponse login(LoginRequest dto) {
-        // 1. autentificare
-        Authentication auth = authManager.authenticate(
-                new UsernamePasswordAuthenticationToken(dto.username(), dto.password())
-        );
-
-        // 2. extragem UserDetails (conține și autoritățile)
-        UserDetails user = (UserDetails) auth.getPrincipal();
-        String role = user.getAuthorities().iterator().next().getAuthority(); // "ADMIN" sau "CUSTOMER"
-
-        // 3. generăm token cu rolul real
-        String token = jwtUtils.generateToken(user.getUsername(), role);
-
-        return new JwtResponse(token, role);
+//    public JwtResponse login(LoginRequest dto) {
+//        // 1. autentificare
+//        Authentication auth = authManager.authenticate(
+//                new UsernamePasswordAuthenticationToken(dto.username(), dto.password())
+//        );
+//
+//        // 2. extragem UserDetails (conține și autoritățile)
+//        UserDetails user = (UserDetails) auth.getPrincipal();
+//        String role = user.getAuthorities().iterator().next().getAuthority(); // "ADMIN" sau "CUSTOMER"
+//
+//        // 3. generăm token cu rolul real
+//        String token = jwtUtils.generateToken(user.getUsername(), role);
+//
+//        return new JwtResponse(token, role);
+//    }
     }
-}

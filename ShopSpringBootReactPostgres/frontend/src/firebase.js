@@ -1,17 +1,21 @@
 import { initializeApp } from "firebase/app";
 import { initializeFirestore } from "firebase/firestore";
+import { getAuth } from "firebase/auth";
 
 // 👇 PUNE DATELE REALE AICI (doar pentru test)
 const firebaseConfig = {
-  apiKey: "AIzaSyB7GUNQER2jkCxWGzDgrxkwje-NjKf3KE4",
-  authDomain: "shopchat-48c0a.firebaseapp.com",
-  projectId: "shopchat-48c0a",
-  storageBucket: "shopchat-48c0a.firebasestorage.app",
-  messagingSenderId: "893741054544",
-  appId: "1:893741054544:web:2c6222ee995c6a5a9daf55",
-  measurementId: "G-CW37R6H1QJ"
+  apiKey: "AIzaSyBX0spJrbOJhL_ahRczRNLzcIeDJOMmZGg",
+  authDomain: "springbshop.firebaseapp.com",
+  projectId: "springbshop",
+  storageBucket: "springbshop.firebasestorage.app",
+  messagingSenderId: "47113720822",
+  appId: "1:47113720822:web:32871822016ae51b1fadd7",
+  measurementId: "G-PK09L2KXD9"
 };
 const app = initializeApp(firebaseConfig);
+
+export const auth = getAuth(app);
+
 
 // Păstrăm setarea pentru conexiune stabilă
 export const db = initializeFirestore(app, {
@@ -19,3 +23,4 @@ export const db = initializeFirestore(app, {
 });
 
 console.log("Firebase conectat la proiectul:", firebaseConfig.projectId);
+export default app;

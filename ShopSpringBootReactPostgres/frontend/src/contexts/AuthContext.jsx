@@ -15,18 +15,19 @@ export const AuthProvider = ({ children }) => {
     return token ? { token, role, username, id } : null;
   });
 
-  // Modificăm funcția login să accepte tot obiectul userData
   const login = (token, userData) => {
+    const username = userData.username || userData.email || 'userCuEroare';
+
     localStorage.setItem('token', token);
-    localStorage.setItem('role', userData.role);
-    localStorage.setItem('username', userData.username);
-    localStorage.setItem('id', userData.id);
-    
-    setUser({ 
-        token, 
-        role: userData.role, 
-        username: userData.username, 
-        id: userData.id 
+    localStorage.setItem('role', userData.role || 'CUSTOMER');
+    localStorage.setItem('username', username);
+    localStorage.setItem('id', userData.id || '0');
+
+    setUser({
+      token,
+      role: userData.role,
+      username: username,
+      id: userData.id
     });
   };
 

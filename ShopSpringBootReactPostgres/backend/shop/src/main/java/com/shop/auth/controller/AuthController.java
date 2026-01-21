@@ -1,20 +1,25 @@
 package com.shop.auth.controller;
 
-import com.shop.auth.dto.LoginRequest;
-import com.shop.auth.dto.JwtResponse;
-import com.shop.auth.service.AuthService;
-import lombok.RequiredArgsConstructor;
+import com.shop.auth.dto.AuthResponse;
+import com.shop.auth.entity.User;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
-@RequiredArgsConstructor
 public class AuthController {
 
-    private final AuthService authService;
+    @GetMapping("/me")
+    public ResponseEntity<AuthResponse> getCurrentUser(Authentication authentication) {
+        User user = (User) authentication.getPrincipal();
 
-    @PostMapping("/login")
-    public JwtResponse login(@RequestBody LoginRequest dto) {
-        return authService.login(dto);
+        AuthResponse response = new AuthResponse(
+                user.getId(),
+                user.getUsername(),
+                user.getRole().name()
+        );
+
+        return ResponseEntity.ok(response);
     }
 }
